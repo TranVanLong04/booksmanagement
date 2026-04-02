@@ -112,6 +112,11 @@ INSERT INTO `users`
 VALUES
 (UUID(), NULL, 'Admin Long Tran', '0353788377', 'Hà Nội', 'longtran13112004@gmail.com', '$2b$10$Le14JTn7JhvB1yuFyotptec6WrH1S9pJId5K8zynmBgqDNu/L7KUu', 'admin', 'email', NULL, NOW(), NOW());
 
+INSERT INTO `users`
+(`id`, `avatar`, `fullName`, `phone`, `address`, `email`, `password`, `role`, `typeLogin`, `idStudent`, `createdAt`, `updatedAt`)
+VALUES
+(UUID(), NULL, 'MyAdmin', '0353788366', 'Hà Nội', 'longadmin13112004@gmail.com', '$2b$10$CjzRkZB6964ZjhcWZ/5i.u3XUrbez7iCo2TLX4KRZXTXwieQuqYQ6', 'admin', 'email', NULL, NOW(), NOW());
+
 -- ======================================================
 -- Insert data into `products`
 -- ======================================================
