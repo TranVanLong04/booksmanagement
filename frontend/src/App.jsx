@@ -40,7 +40,7 @@ function App() {
       <div className="max-w-7xl mx-auto px-4 py-6">
         <Routes>
           <Route path="/" element={<BookList auth={auth} />} />
-          <Route path="/about" element={<About />} />
+          <Route path="/about" element={user ? <About /> : <Navigate to="/login" />} />
           <Route path="/login" element={<Login auth={auth} />} />
           <Route path="/register" element={<Register auth={auth} />} />
           <Route path="/books/:id" element={<BookDetail auth={auth} />} />

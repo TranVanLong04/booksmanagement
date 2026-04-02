@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
+import { getImageUrl } from '../utils/imageHelper';
 
 export default function BookCard({ book, onBorrow, auth }) {
   const isLogged = Boolean(auth.user) && auth.user.role !== 'admin';
-  const imageUrl = book.image || 'https://via.placeholder.com/400x520?text=Sách';
+  const imageUrl = getImageUrl(book.image);
   return (
     <div className="group overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-lg transition-transform duration-300 hover:-translate-y-1 hover:shadow-2xl">
       <img src={imageUrl} alt={book.title} className="h-[120px] w-full object-cover" />
