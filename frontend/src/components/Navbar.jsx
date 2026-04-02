@@ -18,7 +18,6 @@ export default function Navbar({ auth }) {
         </Link>
         <nav className="hidden md:flex flex-wrap items-center gap-4 text-sm font-medium text-slate-200">
           <Link to="/" className="hover:text-white">Sách</Link>
-          {user && <Link to="/about" className="hover:text-white">Thông tin cá nhân</Link>}
           {user && <Link to="/history" className="hover:text-white">Lịch sử mượn</Link>}
           {user?.role === 'admin' && (
             <>
