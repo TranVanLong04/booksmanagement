@@ -92,8 +92,8 @@ npm run dev
 ## 📋 Tài khoản chạy thử mẫu (Demo Data)
 Ứng dụng có sẵn dữ liệu test được thiết lập từ lúc import DB, bao gồm các đầu sách, category, và Users:
 
-- **Tài khoản Admin**: `longadmin13112004@gmail.com` / `password`
-- **Tài khoản Sinh viên**: `longtran13112004@gmail.com` / `password`
+- **Tài khoản Admin**: `longadmin13112004@gmail.com` / `Longtran@204`
+- **Tài khoản Sinh viên**: `longtran13112004@gmail.com` / `Longtran@204` hoặc tự tạo.
 
 *(Lưu ý: Mật khẩu giải mã mặc định trong database mẫu là `password`, bạn cũng hoàn toàn có thể sử dụng màn "Đăng ký" ngoài giao diện để tạo một User của riêng bạn).*
 
