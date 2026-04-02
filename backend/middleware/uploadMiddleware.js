@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 
 // Ensure directory exists
-const uploadDir = path.join(__dirname, '../src/uploads/products');
+const uploadDir = path.join(__dirname, '../src/uploads/imagesProducts');
 if (!fs.existsSync(uploadDir)) {
   fs.mkdirSync(uploadDir, { recursive: true });
 }

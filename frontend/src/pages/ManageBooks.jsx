@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createBook, deleteBook, getBooks, updateBook } from '../services/api';
 
-const initialForm = { title: '', author: '', category: '', quantity: '', image: '', description: '', publishYear: '', pages: '', language: '', publishingCompany: '' };
+const initialForm = { title: '', author: '', category: '', quantity: '', image: '', imageFile: null, description: '', publishYear: '', pages: '', language: '', publishingCompany: '' };
 
 export default function ManageBooks() {
   const [books, setBooks] = useState([]);
@@ -23,12 +23,22 @@ export default function ManageBooks() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    const formData = new FormData();
+    Object.keys(form).forEach((key) => {
+      if (key === 'quantity') formData.append(key, Number(form.quantity));
+      else if (key === 'imageFile') {
+        if (form.imageFile) formData.append('imageFile', form.imageFile);
+      } else if (form[key] !== null) {
+        formData.append(key, form[key]);
+      }
+    });
+
     try {
       if (editingId) {
-        await updateBook(editingId, { ...form, quantity: Number(form.quantity) });
+        await updateBook(editingId, formData);
         alert('Cập nhật sách thành công');
       } else {
-        await createBook({ ...form, quantity: Number(form.quantity) });
+        await createBook(formData);
         alert('Thêm sách thành công');
       }
       setForm(initialForm);
@@ -47,6 +57,7 @@ export default function ManageBooks() {
       category: book.category,
       quantity: book.quantity.toString(),
       image: book.image || '',
+      imageFile: null,
       description: book.description || '',
       publishYear: book.publishYear?.toString() || '',
       pages: book.pages?.toString() || '',
@@ -93,13 +104,16 @@ export default function ManageBooks() {
             placeholder="hard hoặc soft"
             className="w-full rounded-2xl border px-4 py-3 outline-none focus:border-sky-500"
           />
-          <label className="block text-sm font-medium text-slate-700">URL ảnh bìa</label>
+          <label className="block text-sm font-medium text-slate-700">Ảnh bìa (Tải lên file)</label>
           <input
-            value={form.image}
-            onChange={(e) => setForm({ ...form, image: e.target.value })}
-            placeholder="https://..."
+            type="file"
+            accept="image/*"
+            onChange={(e) => setForm({ ...form, imageFile: e.target.files[0] })}
             className="w-full rounded-2xl border px-4 py-3 outline-none focus:border-sky-500"
           />
+          {form.image && !form.imageFile && (
+            <p className="text-sm text-slate-500 italic mt-1">Sách đang có sẵn bìa, tải lên file mới sẽ ghi đè ảnh cũ.</p>
+          )}
           <label className="block text-sm font-medium text-slate-700">Năm xuất bản</label>
           <input
             type="number"

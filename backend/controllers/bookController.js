@@ -31,13 +31,13 @@ const createBook = (req, res) => {
     author,
     category,
     quantity,
-    image,
     description,
     publishYear,
     pages,
     language,
     publishingCompany,
   } = req.body;
+  const image = req.file ? `uploads/imagesProducts/${req.file.filename}` : '';
 
   if (!title || !author || !category || quantity == null) {
     return res.status(400).json({ message: 'Title, author, category and quantity are required' });
@@ -60,13 +60,15 @@ const updateBook = (req, res) => {
     author,
     category,
     quantity,
-    image,
     description,
     publishYear,
     pages,
     language,
     publishingCompany,
+    image: oldImage,
   } = req.body;
+
+  const image = req.file ? `uploads/imagesProducts/${req.file.filename}` : (oldImage || '');
 
   pool.query(
     'UPDATE products SET image = ?, nameProduct = ?, description = ?, stock = ?, covertType = ?, publishYear = ?, pages = ?, language = ?, publisher = ?, publishingCompany = ?, updatedAt = NOW() WHERE id = ?',
