@@ -104,18 +104,8 @@ CREATE TABLE `otps` (
 -- Insert data into `users`
 -- ======================================================
 INSERT INTO `users` (`id`, `avatar`, `fullName`, `phone`, `address`, `email`, `password`, `role`, `typeLogin`, `idStudent`, `createdAt`, `updatedAt`) VALUES
-('9c3d0516-2681-11f1-8612-005056c00001', NULL, 'Admin System', '0123456789', 'Hà Nội', 'admin@library.com', '$2b$10$3RdkbNrgdyy7KTqYi.LLH.Z/uKS7gKZah7xPq0AM2ctJpW/wa5RCy', 'admin', 'email', NULL, NOW(), NOW()),
-('9c3d0516-2681-11f1-8612-005056c00002', NULL, 'Admin Long', '0353788379', 'Hà Nội', 'long13112004@gmail.com', '$2b$10$3RdkbNrgdyy7KTqYi.LLH.Z/uKS7gKZah7xPq0AM2ctJpW/wa5RCy', 'admin', 'email', NULL, NOW(), NOW()),
-('9c3d1539-2681-11f1-8612-005056c00001', NULL, 'Nguyễn Văn A', '0987654321', 'Hồ Chí Minh', 'user@example.com', '$2b$10$3RdkbNrgdyy7KTqYi.LLH.Z/uKS7gKZah7xPq0AM2ctJpW/wa5RCy', 'user', 'email', 'SV001', NOW(), NOW());
-INSERT INTO `users`
-(`id`, `avatar`, `fullName`, `phone`, `address`, `email`, `password`, `role`, `typeLogin`, `idStudent`, `createdAt`, `updatedAt`)
-VALUES
-(UUID(), NULL, 'Admin Long Tran', '0353788377', 'Hà Nội', 'longtran13112004@gmail.com', '$2b$10$Le14JTn7JhvB1yuFyotptec6WrH1S9pJId5K8zynmBgqDNu/L7KUu', 'admin', 'email', NULL, NOW(), NOW());
-
-INSERT INTO `users`
-(`id`, `avatar`, `fullName`, `phone`, `address`, `email`, `password`, `role`, `typeLogin`, `idStudent`, `createdAt`, `updatedAt`)
-VALUES
-(UUID(), NULL, 'MyAdmin', '0353788366', 'Hà Nội', 'longadmin13112004@gmail.com', '$2b$10$CjzRkZB6964ZjhcWZ/5i.u3XUrbez7iCo2TLX4KRZXTXwieQuqYQ6', 'admin', 'email', NULL, NOW(), NOW());
+(UUID(), NULL, 'MyAdmin', '0353788366', 'Hà Nội', 'longadmin13112004@gmail.com', '$2b$10$CjzRkZB6964ZjhcWZ/5i.u3XUrbez7iCo2TLX4KRZXTXwieQuqYQ6', 'admin', 'email', NULL, NOW(), NOW()),
+(UUID(), NULL, 'MyAdmin', '0353788366', 'Hà Nội', 'longtran13112004@gmail.com', '$2b$10$nHgN/QxlIPHZ51mmb0Id1ufY.x8RnGtTTNsrGaDzgCK.N8cP5bCz2', 'user', 'email', '2251220175', NOW(), NOW());
 
 -- ======================================================
 -- Insert data into `products`
