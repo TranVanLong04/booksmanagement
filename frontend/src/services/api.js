@@ -25,3 +25,4 @@ export const approveRequest = (borrow_id) => api.put('/borrow/approve-request', 
 export const createBook = (payload) => api.post('/books', payload);
 export const updateBook = (id, payload) => api.put(`/books/${id}`, payload);
 export const deleteBook = (id) => api.delete(`/books/${id}`);
+export const getProfile = () => api.get('/profile');
