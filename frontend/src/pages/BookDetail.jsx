@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { getBook, borrowBook } from '../services/api';
+import { getImageUrl } from '../utils/imageHelper';
 
 export default function BookDetail({ auth }) {
   const { id } = useParams();
@@ -38,7 +39,7 @@ export default function BookDetail({ auth }) {
   if (loading) return <div className="rounded-3xl bg-white p-8 shadow">Đang tải thông tin sách...</div>;
   if (!book) return <div className="rounded-3xl bg-white p-8 shadow">Không tìm thấy sách.</div>;
 
-  const imageUrl = book.image || 'https://via.placeholder.com/600x800?text=Sách';
+  const imageUrl = getImageUrl(book.image);
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-5 sm:px-6 lg:px-8">
