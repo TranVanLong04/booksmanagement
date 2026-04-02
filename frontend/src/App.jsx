@@ -5,7 +5,6 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import BookList from './pages/BookList';
 import BookDetail from './pages/BookDetail';
-import Profile from './pages/Profile';
 import About from './pages/About';
 import BorrowHistory from './pages/BorrowHistory';
 import AdminDashboard from './pages/AdminDashboard';
@@ -41,11 +40,10 @@ function App() {
       <div className="max-w-7xl mx-auto px-4 py-6">
         <Routes>
           <Route path="/" element={<BookList auth={auth} />} />
-          <Route path="/about" element={<About />} />
+          <Route path="/about" element={user ? <About /> : <Navigate to="/login" />} />
           <Route path="/login" element={<Login auth={auth} />} />
           <Route path="/register" element={<Register auth={auth} />} />
           <Route path="/books/:id" element={<BookDetail auth={auth} />} />
-          <Route path="/profile" element={user ? <Profile /> : <Navigate to="/login" />} />
           <Route path="/history" element={user ? <BorrowHistory auth={auth} /> : <Navigate to="/login" />} />
           <Route path="/admin" element={user?.role === 'admin' ? <AdminDashboard /> : <Navigate to="/login" />} />
           <Route path="/admin/books" element={user?.role === 'admin' ? <ManageBooks /> : <Navigate to="/login" />} />

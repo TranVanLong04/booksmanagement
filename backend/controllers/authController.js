@@ -74,4 +74,16 @@ const getProfile = (req, res) => {
   );
 };
 
-module.exports = { register, login, getUsers, getProfile };
+const updateProfile = (req, res) => {
+  const { fullName, phone, address, idStudent } = req.body;
+  pool.query(
+    'UPDATE users SET fullName = ?, phone = ?, address = ?, idStudent = ?, updatedAt = NOW() WHERE id = ?',
+    [fullName, phone, address, idStudent, req.user.id],
+    (err) => {
+      if (err) return res.status(500).json({ message: 'Server error' });
+      res.json({ message: 'Cập nhật thông tin thành công' });
+    }
+  );
+};
+
+module.exports = { register, login, getUsers, getProfile, updateProfile };

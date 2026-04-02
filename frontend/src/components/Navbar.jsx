@@ -18,7 +18,7 @@ export default function Navbar({ auth }) {
         </Link>
         <nav className="hidden md:flex flex-wrap items-center gap-4 text-sm font-medium text-slate-200">
           <Link to="/" className="hover:text-white">Sách</Link>
-          <Link to="/about" className="hover:text-white">Về chúng tôi</Link>
+          {user && <Link to="/about" className="hover:text-white">Thông tin cá nhân</Link>}
           {user && <Link to="/history" className="hover:text-white">Lịch sử mượn</Link>}
           {user?.role === 'admin' && (
             <>
@@ -30,8 +30,8 @@ export default function Navbar({ auth }) {
         </nav>
         <div className="flex flex-wrap items-center gap-3">
           {user ? (
-            <>
-              <Link to="/profile" className="text-sm font-bold text-sky-400 hover:text-sky-300 hover:underline">{user.name}</Link>
+             <>
+              <Link to="/about" className="text-sm font-bold text-sky-400 hover:text-sky-300 hover:underline">{user.name}</Link>
               <button onClick={handleLogout} className="rounded-full bg-sky-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-400">
                 Đăng xuất
               </button>
